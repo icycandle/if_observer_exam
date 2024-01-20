@@ -45,7 +45,7 @@ def main(csv_file: str):
 
             result_html = markdown.convert(md_text)
 
-            art_type = row['文類']
+            art_type = row['type']
             if not art_type:
                 raise ValueError(row)
             art_type_index_map[art_type] += 1
