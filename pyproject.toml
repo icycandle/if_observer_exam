@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "if-observer-exam"
+version = "0.1.0"
+description = ""
+authors = ["icycandle <icycandle@gmail.com>"]
+readme = "README.md"
+packages = [{include = "if_observer_exam"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+SQLAlchemy = "^2.0.4"
+typer = "^0.7.0"
+markdown2 = {extras = ["all"], version = "^2.4.8"}
+
+[tool.poetry.group.dev.dependencies]
+ipython = "^8.11.0"
+black = "^23.1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
