@@ -7,6 +7,18 @@ from markdown2 import Markdown
 
 
 def data_to_md(row: dict, key: str) -> str:
+    """
+    將 CSV 資料轉換為 Markdown 格式。
+
+    Args:
+        row (dict): CSV 的一行資料
+        key (str): 欄位名稱
+
+    Returns:
+        str: 轉換後的 Markdown 文字
+        如果值是網址，則轉換為 Markdown 連結格式
+        否則直接以標題形式呈現
+    """
     value = row[key].strip()
     if value.startswith('http'):
         return f'##{key}\n\n[{value}]({value})'
@@ -19,6 +31,18 @@ def zero():
 
 
 def get_target_directory(art_type: str, index: int) -> str:
+    """
+    根據作品類型和索引決定儲存目錄。
+
+    Args:
+        art_type (str): 作品類型（'文' 或 '詩'）
+        index (int): 作品索引編號
+
+    Returns:
+        str: 目標目錄名稱
+        - 文類作品：分散在「文1」、「文2」、「文3」資料夾
+        - 詩類作品：統一存在「詩」資料夾
+    """
     if art_type == '文':
         new_i = index % 3 + 1
         return f'{art_type}{new_i}'
@@ -26,6 +50,25 @@ def get_target_directory(art_type: str, index: int) -> str:
 
 
 def main(csv_file: str):
+    """
+    處理包含作品資訊的 CSV 檔案，將內容轉換為 Word 文件。
+
+    Args:
+        csv_file (str): 輸入的 CSV 檔案名稱
+
+    功能：
+    1. 讀取 CSV 檔案內容
+    2. 將資料轉換為 HTML 格式
+    3. 使用 pandoc 將 HTML 轉換為 Word 文件
+    4. 依作品類型分類儲存
+    5. 檢查重複投稿者
+
+    Raises:
+        ValueError: 當轉換過程發生錯誤時
+
+    csv headers:
+        時間戳記,電子郵件地址,申請人姓名,慣用暱稱（非必填）,臉書個人網址,自我介紹,創作履歷,入會動機與期待,目前最想研究的理論或知識,作品展示
+    """
     markdown = Markdown(extras={
         'nofollow': True,
         'target-blank-links': True
@@ -52,7 +95,7 @@ def main(csv_file: str):
 
             print(f'{art_type=}')
 
-            name = row['尊姓大名（請填全名）']
+            name = row['申請人姓名']
 
             # escape char for shell command
             name = name.replace('(', '-').replace(')', '-').strip()

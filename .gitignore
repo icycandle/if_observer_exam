@@ -7,3 +7,19 @@
 .idea/ruff.xml
 .idea/workspace.xml
 .DS_Store
+
+# 資料檔案
+*.csv
+*-output.csv
+
+# 壓縮檔
+*.zip
+*.gz
+*.tar
+*.rar
+
+# 輸出檔案
+*.docx
+*.html
+文*/
+詩*/
